@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UICT Library FAQ Admin Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .admin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .admin-scroll::-webkit-scrollbar-track { background: transparent; }
+        .admin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .admin-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        /* Hide login section by default, show only when not authenticated */
+        #loginSection { display: flex; }
+        #dashboardSection { display: none; }
+        #logoutBtn { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- Header -->
+    <header class="h-16 bg-[#002366] text-white flex items-center justify-between px-6 md:px-8 border-b-4 border-[#D4AF37] shadow-lg shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#002366] font-bold text-xl shadow-sm">U</div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-xs uppercase tracking-wider text-[#D4AF37]">UICT Library</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-[9px] text-slate-300 uppercase tracking-widest hidden sm:inline">FAQ Admin Console</span>
+                </div>
+                <h1 class="text-sm md:text-md font-bold leading-none uppercase tracking-tight mt-0.5">Virtual Reference Dashboard</h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-[#001c52] border border-[#001640] hover:bg-[#00143c] text-xs font-semibold text-slate-200 hover:text-white transition flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                <span>Student View</span>
+            </a>
+            <button onclick="logout()" id="logoutBtn" class="p-2 rounded-lg bg-rose-950/40 border border-rose-800/30 hover:bg-rose-700 text-rose-100 hover:text-white transition flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                <span class="text-xs font-semibold hidden md:inline">Log Out</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="loginSection" class="flex-1 max-w-md w-full mx-auto px-4 py-16 flex flex-col justify-center">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-md">
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="p-3 bg-[#002366]/5 dark:bg-[#002366]/20 rounded-full text-[#002366] dark:text-[#D4AF37] mb-3.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
+                </div>
+                <h2 class="font-extrabold text-[#002366] dark:text-white text-lg uppercase tracking-tight">UICT Staff Sign In</h2>
+                <p class="text-xs text-slate-500 mt-1">Access inquiry analytics, curations log, and threshold adjustments</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
+                <div class="space-y-1">
+                    <label class="font-semibold text-slate-700 dark:text-slate-300 block">Username</label>
+                    <input type="text" id="usernameInput" required placeholder="Enter 'admin' or 'staff'" class="w-full p-2.5 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#002366]">
+                </div>
+                <div class="space-y-1">
+                    <label class="font-semibold text-slate-700 dark:text-slate-300 block">Password</label>
+                    <input type="password" id="passwordInput" required placeholder="Enter password" class="w-full p-2.5 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#002366]">
+                </div>
+                <div id="loginError" class="p-3 bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 rounded-lg hidden">
+                    <span id="loginErrorText">Failed to authenticate.</span>
+                </div>
+                <button type="submit" id="loginSubmitBtn" class="w-full py-2.5 bg-[#002366] hover:bg-[#0a3285] text-white rounded-lg font-bold uppercase text-xs tracking-wider transition shadow-sm">Sign In</button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-700 text-center text-[10px] text-slate-400">
+                <p class="font-semibold text-slate-500 dark:text-slate-400 mb-1">Demonstration Credentials</p>
+                <p>Username: <code class="font-mono bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">admin</code> | Password: <code class="font-mono bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">uictadmin123</code></p>
+                <p class="mt-1">Username: <code class="font-mono bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">staff</code> | Password: <code class="font-mono bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">uictstaff123</code></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (hidden until login) -->
+    <section id="dashboardSection" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
+        <!-- Tab Navigation -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-700">
+            <div>
+                <h1 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#002366] dark:text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+                    <span class="uppercase tracking-tight text-sm">UICT Library FAQ Admin Console</span>
+                </h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Monitor inquiry metrics, curate knowledge bases, and configure AI fallback rules.</p>
+            </div>
+            <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                <button onclick="switchTab('overview')" id="tabBtn-overview" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer bg-[#002366] text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2" /></svg>
+                    <span>Overview</span>
+                </button>
+                <button onclick="switchTab('faqs')" id="tabBtn-faqs" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>
+                    <span>Manage FAQs</span>
+                </button>
+                <button onclick="switchTab('logs')" id="tabBtn-logs" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    <span>Logs</span>
+                </button>
+                <button onclick="switchTab('unanswered')" id="tabBtn-unanswered" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>Unanswered</span>
+                    <span id="unansweredBadge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold animate-pulse hidden">0</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tabBtn-settings" class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content: Overview -->
+        <div id="tabContent-overview" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Total Inquiries</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    </div>
+                    <p id="stat-totalInquiries" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Database Hit Ratio</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>
+                    </div>
+                    <p id="stat-hitRatio" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Avg Latency</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <p id="stat-latency" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Satisfaction</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163-.024-.298-.102-.397-.218L7 16H4V8h3l3.88-3.88a1 1 0 011.41 0l.41.41a1 1 0 010 1.41L11.59 8H14v2z" /></svg>
+                    </div>
+                    <p id="stat-satisfaction" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm h-[300px]">
+                    <h3 class="font-bold text-slate-800 dark:text-white text-xs mb-4 uppercase tracking-wider">7-Day Query Volume</h3>
+                    <canvas id="historyChart"></canvas>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm h-[300px]">
+                    <h3 class="font-bold text-slate-800 dark:text-white text-xs mb-4 uppercase tracking-wider">Categories</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: FAQs -->
+        <div id="tabContent-faqs" class="space-y-4 hidden">
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200/60 dark:border-slate-700">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="faqSearchInput" oninput="filterFaqs()" placeholder="Search FAQs..." class="flex-1 px-4 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-xs">
+                    <select id="faqCategorySelect" onchange="filterFaqs()" class="px-4 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-xs">
+                        <option value="all">All Categories</option>
+                    </select>
+                    <button onclick="openAddFaqModal()" class="px-4 py-2 bg-[#002366] hover:bg-[#0a3285] text-white rounded-lg text-xs font-bold">+ Add FAQ</button>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 dark:bg-slate-700/50">
+                            <tr>
+                                <th class="py-3 px-4">ID</th>
+                                <th class="py-3 px-4">Question</th>
+                                <th class="py-3 px-4">Category</th>
+                                <th class="py-3 px-4 text-center">Hits</th>
+                                <th class="py-3 px-4 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faqsTableBody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Logs -->
+        <div id="tabContent-logs" class="space-y-4 hidden">
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200/60 dark:border-slate-700">
+                <input type="text" id="logSearchInput" oninput="filterLogs()" placeholder="Search logs..." class="w-full px-4 py-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-xs">
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 dark:bg-slate-700/50">
+                            <tr>
+                                <th class="py-3 px-4">Time</th>
+                                <th class="py-3 px-4">Question</th>
+                                <th class="py-3 px-4">Source</th>
+                                <th class="py-3 px-4 text-center">Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Unanswered -->
+        <div id="tabContent-unanswered" class="space-y-4 hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm overflow-hidden">
+                <div class="px-5 py-4 bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-800 dark:text-white text-xs uppercase tracking-wider">
+                        Unanswered Questions (<span id="unansweredCountHeader">0</span> pending)
+                    </h3>
+                </div>
+                <div id="unansweredQueueContainer" class="divide-y divide-slate-200 dark:divide-slate-700"></div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Settings -->
+        <div id="tabContent-settings" class="hidden">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/60 dark:border-slate-700 shadow-sm p-6 max-w-2xl">
+                <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-4">System Settings</h3>
+                <form onsubmit="handleSaveSettings(event)" class="space-y-4 text-xs">
+                    <div>
+                        <label class="font-semibold">Confidence Threshold</label>
+                        <input type="range" id="thresholdInput" min="0.1" max="0.9" step="0.05" value="0.35" oninput="updateThresholdDisplay(this.value)" class="w-full">
+                        <span id="thresholdDisplay" class="font-bold text-blue-800">35%</span>
+                    </div>
+                    <div>
+                        <label class="font-semibold">Contact Phone</label>
+                        <input type="text" id="contactPhoneInput" class="w-full p-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="font-semibold">Contact Email</label>
+                        <input type="email" id="contactEmailInput" class="w-full p-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg">
+                    </div>
+                    <button type="submit" class="px-4 py-2 bg-[#002366] hover:bg-[#0a3285] text-white rounded-lg font-bold">Save Settings</button>
+                    <span id="settingsSaveStatus" class="hidden text-emerald-600 ml-4">Saved!</span>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Modal -->
+    <div id="faqModal" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6">
+            <h3 id="faqModalTitle" class="font-bold text-[#002366] dark:text-white text-sm mb-4">Add FAQ</h3>
+            <form onsubmit="handleSaveFaq(event)" class="space-y-4 text-xs">
+                <input type="hidden" id="faqForm-id">
+                <div>
+                    <label class="font-semibold">Question</label>
+                    <input type="text" id="faqForm-question" required class="w-full p-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg">
+                </div>
+                <div>
+                    <label class="font-semibold">Answer</label>
+                    <textarea id="faqForm-answer" rows="4" required class="w-full p-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg"></textarea>
+                </div>
+                <div>
+                    <label class="font-semibold">Category</label>
+                    <select id="faqForm-category" class="w-full p-2 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg"></select>
+                </div>
+                <div class="flex gap-2 justify-end pt-2">
+                    <button type="button" onclick="closeFaqModal()" class="px-4 py-2 bg-slate-200 dark:bg-slate-700 rounded-lg">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-[#002366] hover:bg-[#0a3285] text-white rounded-lg font-bold">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="h-8 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between px-6 md:px-8 text-[9px] md:text-[10px] text-slate-400 shrink-0">
+        <div>&copy; 2026 Uganda Institute of Information and Communications Technology. All rights reserved.</div>
+        <div><span class="font-semibold text-[#002366] dark:text-[#D4AF37]">Reference Desk: +256-414-220499</span></div>
+    </footer>
+
+    <script>
+        // --- Authentication ---
+        async function checkAuth() {
+            try {
+                const res = await fetch('api/settings.php');
+                if (res.ok) {
+                    document.getElementById('loginSection').style.display = 'none';
+                    document.getElementById('dashboardSection').style.display = 'flex';
+                    document.getElementById('logoutBtn').style.display = 'flex';
+                    await initDashboard();
+                } else {
+                    document.getElementById('loginSection').style.display = 'flex';
+                    document.getElementById('dashboardSection').style.display = 'none';
+                    document.getElementById('logoutBtn').style.display = 'none';
+                }
+            } catch (e) {
+                document.getElementById('loginSection').style.display = 'flex';
+                document.getElementById('dashboardSection').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'none';
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('usernameInput').value;
+            const password = document.getElementById('passwordInput').value;
+            const errorDiv = document.getElementById('loginError');
+            const errorText = document.getElementById('loginErrorText');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            errorDiv.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Authenticating...';
+
+            try {
+                const res = await fetch('api/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    await checkAuth();
+                } else {
+                    errorText.textContent = data.error || 'Invalid credentials';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorText.textContent = 'Server error. Check Apache/MySQL.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
+            }
+        }
+
+        async function logout() {
+            await fetch('api/login.php?logout=1');
+            location.reload();
+        }
+
+        // --- Dashboard ---
+        let statsData, faqsList, logsList, unansweredList, categoriesList;
+
+        async function initDashboard() {
+            await fetchCategories();
+            await fetchStats();
+            await fetchFaqs();
+            await fetchLogs();
+            await fetchUnanswered();
+        }
+
+        async function fetchCategories() {
+            try {
+                const res = await fetch('api/categories.php');
+                if (res.ok) {
+                    categoriesList = await res.json();
+                    const selects = ['faqCategorySelect', 'faqForm-category'];
+                    selects.forEach(id => {
+                        const sel = document.getElementById(id);
+                        if (sel) {
+                            sel.innerHTML = '<option value="all">All Categories</option>';
+                            categoriesList.forEach(c => {
+                                sel.innerHTML += `<option value="${c.name}">${c.name}</option>`;
+                            });
+                        }
+                    });
+                }
+            } catch (e) { console.error('Categories error:', e); }
+        }
+
+        async function fetchStats() {
+            try {
+                const res = await fetch('api/stats.php');
+                if (res.ok) {
+                    statsData = await res.json();
+                    document.getElementById('stat-totalInquiries').textContent = statsData.total_questions || 0;
+                    const ratio = statsData.total_questions > 0 ? Math.round((statsData.faq_count / statsData.total_questions) * 100) : 0;
+                    document.getElementById('stat-hitRatio').textContent = ratio + '%';
+                    const lat = statsData.avg_response_time_ms ? (statsData.avg_response_time_ms / 1000).toFixed(2) : '0.00';
+                    document.getElementById('stat-latency').textContent = lat + 's';
+                    document.getElementById('stat-satisfaction').textContent = (statsData.satisfaction_rate || 100) + '%';
+                }
+            } catch (e) { console.error('Stats error:', e); }
+        }
+
+        async function fetchFaqs() {
+            try {
+                const res = await fetch('api/faqs.php');
+                if (res.ok) {
+                    faqsList = await res.json();
+                    renderFaqs(faqsList);
+                }
+            } catch (e) { console.error('FAQs error:', e); }
+        }
+
+        function renderFaqs(list) {
+            const tbody = document.getElementById('faqsTableBody');
+            tbody.innerHTML = list.length === 0 ? '<tr><td colspan="5" class="py-8 text-center text-slate-400">No FAQs found</td></tr>' :
+                list.map(f => `
+                    <tr>
+                        <td class="py-3 px-4 font-mono">${f.id}</td>
+                        <td class="py-3 px-4">${f.question}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700">${f.category}</span></td>
+                        <td class="py-3 px-4 text-center">${f.times_asked}</td>
+                        <td class="py-3 px-4 text-center">
+                            <button onclick="openEditFaqModal(${f.id})" class="text-blue-600 hover:text-blue-800">✏️</button>
+                            <button onclick="deleteFaq(${f.id})" class="text-rose-600 hover:text-rose-800 ml-2">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function filterFaqs() {
+            const q = document.getElementById('faqSearchInput').value.toLowerCase();
+            const cat = document.getElementById('faqCategorySelect').value;
+            const filtered = faqsList.filter(f =>
+                (cat === 'all' || f.category === cat) &&
+                (f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q))
+            );
+            renderFaqs(filtered);
+        }
+
+        async function fetchLogs() {
+            try {
+                const res = await fetch('api/logs.php');
+                if (res.ok) {
+                    logsList = await res.json();
+                    renderLogs(logsList);
+                }
+            } catch (e) { console.error('Logs error:', e); }
+        }
+
+        function renderLogs(list) {
+            const tbody = document.getElementById('logsTableBody');
+            tbody.innerHTML = list.length === 0 ? '<tr><td colspan="4" class="py-8 text-center text-slate-400">No logs found</td></tr>' :
+                list.slice(0, 50).map(l => `
+                    <tr>
+                        <td class="py-3 px-4 text-slate-400">${new Date(l.created_at).toLocaleString()}</td>
+                        <td class="py-3 px-4">${l.user_question}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full ${l.response_source === 'faq_database' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">${l.response_source}</span></td>
+                        <td class="py-3 px-4 text-center">${l.user_feedback === 1 ? '👍' : l.user_feedback === -1 ? '👎' : '-'}</td>
+                    </tr>
+                `).join('');
+        }
+
+        function filterLogs() {
+            const q = document.getElementById('logSearchInput').value.toLowerCase();
+            const filtered = logsList.filter(l => l.user_question.toLowerCase().includes(q) || l.response.toLowerCase().includes(q));
+            renderLogs(filtered);
+        }
+
+        async function fetchUnanswered() {
+            try {
+                const res = await fetch('api/unanswered.php');
+                if (res.ok) {
+                    unansweredList = await res.json();
+                    const pending = unansweredList.filter(u => u.status === 'pending');
+                    document.getElementById('unansweredCountHeader').textContent = pending.length;
+                    document.getElementById('unansweredBadge').textContent = pending.length;
+                    document.getElementById('unansweredBadge').classList.toggle('hidden', pending.length === 0);
+                    renderUnanswered(pending);
+                }
+            } catch (e) { console.error('Unanswered error:', e); }
+        }
+
+        function renderUnanswered(list) {
+            const container = document.getElementById('unansweredQueueContainer');
+            container.innerHTML = list.length === 0 ?
+                '<div class="py-12 text-center text-slate-400">🎉 No pending questions!</div>' :
+                list.map(u => `
+                    <div class="p-5 hover:bg-slate-50 dark:hover:bg-slate-750/20">
+                        <div class="text-[10px] text-slate-400">ID #${u.id} • ${new Date(u.created_at).toLocaleString()}</div>
+                        <div class="font-semibold mt-1">"${u.question}"</div>
+                        ${u.ai_answer ? `<div class="mt-2 p-3 bg-slate-50 dark:bg-slate-700/40 rounded-lg text-slate-600 dark:text-slate-300 text-[11px]">${u.ai_answer}</div>` : ''}
+                        <div class="mt-3 flex gap-2">
+                            <button onclick="convertToFaq(${u.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[10px] font-bold">📌 Convert to FAQ</button>
+                            <button onclick="dismissUnanswered(${u.id})" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 rounded-lg text-[10px] font-bold">✖ Dismiss</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        async function convertToFaq(id) {
+            const item = unansweredList.find(u => u.id === id);
+            if (!item) return;
+            document.getElementById('faqForm-id').value = '';
+            document.getElementById('faqForm-question').value = item.question;
+            document.getElementById('faqForm-answer').value = item.ai_answer || '';
+            document.getElementById('faqModal').classList.remove('hidden');
+            document.getElementById('faqModalTitle').textContent = 'Convert to FAQ';
+            // Mark as converted
+            await fetch(`api/unanswered.php?id=${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'added_to_faq', admin_notes: 'Converted to FAQ' })
+            });
+            await fetchUnanswered();
+        }
+
+        async function dismissUnanswered(id) {
+            await fetch(`api/unanswered.php?id=${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'reviewed', admin_notes: 'Dismissed by admin' })
+            });
+            await fetchUnanswered();
+        }
+
+        // --- FAQ CRUD ---
+        function openAddFaqModal() {
+            document.getElementById('faqForm-id').value = '';
+            document.getElementById('faqForm-question').value = '';
+            document.getElementById('faqForm-answer').value = '';
+            document.getElementById('faqModal').classList.remove('hidden');
+            document.getElementById('faqModalTitle').textContent = 'Add FAQ';
+        }
+
+        function openEditFaqModal(id) {
+            const f = faqsList.find(f => f.id === id);
+            if (!f) return;
+            document.getElementById('faqForm-id').value = f.id;
+            document.getElementById('faqForm-question').value = f.question;
+            document.getElementById('faqForm-answer').value = f.answer;
+            document.getElementById('faqForm-category').value = f.category;
+            document.getElementById('faqModal').classList.remove('hidden');
+            document.getElementById('faqModalTitle').textContent = 'Edit FAQ';
+        }
+
+        function closeFaqModal() {
+            document.getElementById('faqModal').classList.add('hidden');
+        }
+
+        async function handleSaveFaq(e) {
+            e.preventDefault();
+            const id = document.getElementById('faqForm-id').value;
+            const payload = {
+                question: document.getElementById('faqForm-question').value,
+                answer: document.getElementById('faqForm-answer').value,
+                category: document.getElementById('faqForm-category').value || 'General Information',
+                keywords: '',
+                is_active: 1
+            };
+            const url = id ? `api/faqs.php?id=${id}` : 'api/faqs.php';
+            const method = id ? 'PUT' : 'POST';
+            const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            if (res.ok) {
+                closeFaqModal();
+                await fetchFaqs();
+            }
+        }
+
+        async function deleteFaq(id) {
+            if (!confirm('Delete this FAQ?')) return;
+            await fetch(`api/faqs.php?id=${id}`, { method: 'DELETE' });
+            await fetchFaqs();
+        }
+
+        // --- Settings ---
+        function updateThresholdDisplay(val) {
+            document.getElementById('thresholdDisplay').textContent = Math.round(val * 100) + '%';
+        }
+
+        async function handleSaveSettings(e) {
+            e.preventDefault();
+            const payload = {
+                confidenceThreshold: parseFloat(document.getElementById('thresholdInput').value),
+                contactPhone: document.getElementById('contactPhoneInput').value,
+                contactEmail: document.getElementById('contactEmailInput').value
+            };
+            const res = await fetch('api/settings.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const status = document.getElementById('settingsSaveStatus');
+            if (res.ok) {
+                status.textContent = '✅ Saved!';
+                status.className = 'text-emerald-600 ml-4';
+                status.classList.remove('hidden');
+                setTimeout(() => status.classList.add('hidden'), 3000);
+            }
+        }
+
+        // --- Tab Switching ---
+        function switchTab(tab) {
+            const tabs = ['overview', 'faqs', 'logs', 'unanswered', 'settings'];
+            tabs.forEach(t => {
+                document.getElementById(`tabContent-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (t === tab) {
+                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer bg-[#002366] text-white";
+                } else {
+                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200";
+                }
+            });
+            if (tab === 'overview') { fetchStats(); fetchUnanswered(); }
+            if (tab === 'faqs') { fetchFaqs(); }
+            if (tab === 'logs') { fetchLogs(); }
+            if (tab === 'unanswered') { fetchUnanswered(); }
+        }
+
+        // --- Init ---
+        window.onload = checkAuth;
+
+        // Expose functions globally
+        window.switchTab = switchTab;
+        window.handleLogin = handleLogin;
+        window.logout = logout;
+        window.filterFaqs = filterFaqs;
+        window.filterLogs = filterLogs;
+        window.openAddFaqModal = openAddFaqModal;
+        window.openEditFaqModal = openEditFaqModal;
+        window.closeFaqModal = closeFaqModal;
+        window.handleSaveFaq = handleSaveFaq;
+        window.deleteFaq = deleteFaq;
+        window.convertToFaq = convertToFaq;
+        window.dismissUnanswered = dismissUnanswered;
+        window.handleSaveSettings = handleSaveSettings;
+        window.updateThresholdDisplay = updateThresholdDisplay;
+    </script>
+</body>
+</html>

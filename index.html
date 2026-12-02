@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UICT Library AI Reference Assistant</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Lucide Icons via ESM -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar styling */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Header Section -->
+    <header class="h-16 bg-[#002366] text-white flex items-center justify-between px-6 md:px-8 border-b-4 border-[#D4AF37] shadow-lg shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#002366] font-bold text-xl shadow-sm">
+                U
+            </div>
+            <div>
+                <h1 class="text-sm md:text-lg font-bold leading-none uppercase tracking-tight">UICT Library</h1>
+                <span class="text-[9px] md:text-[10px] text-slate-300 uppercase tracking-widest block mt-0.5">AI-Powered Reference Assistant</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 text-xs opacity-90 bg-[#001c52] px-3 py-1.5 rounded-lg border border-[#001640]">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="font-medium hidden sm:inline">System Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">
+        
+        <!-- Sidebar: Guides & Topic Filters -->
+        <aside class="lg:col-span-1 space-y-5 flex flex-col">
+            <!-- Library Contact Info -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm space-y-4">
+                <h3 class="text-xs font-bold text-[#002366] uppercase tracking-widest">Library Guide</h3>
+                
+                <div class="space-y-3 text-xs text-slate-600">
+                    <div class="flex items-start gap-2.5">
+                        <div class="p-1.5 bg-[#002366]/5 rounded-lg text-[#002366] mt-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[#002366]">Opening Hours</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Mon - Fri: 8:00 AM - 10:00 PM</p>
+                            <p class="text-[11px] text-slate-500">Sat: 9:00 AM - 6:00 PM</p>
+                            <p class="text-[11px] text-rose-600 font-semibold">Sun: Closed</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 pt-2.5 border-t border-slate-100">
+                        <div class="p-1.5 bg-[#002366]/5 rounded-lg text-[#002366] mt-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[#002366]">Location</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Main Campus Block, adjacent to Admin building.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explore FAQs by Topic -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm flex-1 flex flex-col min-h-[250px]">
+                <div class="mb-3">
+                    <h4 class="font-bold text-[#002366] text-xs uppercase tracking-widest flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 8.293A1 1 0 013 7.586V4z" /></svg>
+                        <span>Explore FAQ Topics</span>
+                    </h4>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Filter common library queries by category</p>
+                </div>
+
+                <!-- Topic Pills -->
+                <div class="flex flex-wrap gap-1.5 mb-3" id="topicPills">
+                    <button onclick="filterCategory('All')" id="pill-All" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-[#002366] text-white border-[#002366]">
+                        All
+                    </button>
+                    <button onclick="filterCategory('Borrowing')" id="pill-Borrowing" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-slate-50 text-slate-600 border-slate-200/50 hover:bg-slate-100">
+                        Borrowing
+                    </button>
+                    <button onclick="filterCategory('Digital')" id="pill-Digital" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-slate-50 text-slate-600 border-slate-200/50 hover:bg-slate-100">
+                        Digital
+                    </button>
+                    <button onclick="filterCategory('Opening Hours')" id="pill-Opening" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-slate-50 text-slate-600 border-slate-200/50 hover:bg-slate-100">
+                        Opening Hours
+                    </button>
+                    <button onclick="filterCategory('Facilities')" id="pill-Facilities" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-slate-50 text-slate-600 border-slate-200/50 hover:bg-slate-100">
+                        Facilities
+                    </button>
+                </div>
+
+                <!-- Questions List (Scrollable) -->
+                <div class="flex-1 overflow-y-auto pr-1 chat-scroll max-h-[250px] space-y-2 pt-2 border-t border-slate-100" id="suggestedQuestions">
+                    <!-- Loaded dynamically -->
+                    <p class="text-xs text-slate-400 italic">Connecting to database...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Interface -->
+        <section class="lg:col-span-3 flex flex-col h-[600px] bg-white rounded-2xl border border-slate-200/60 shadow-md overflow-hidden">
+            <!-- Header inside chat -->
+            <div class="px-5 py-4 border-b border-slate-200/60 bg-[#002366] text-white flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                    <div>
+                        <h2 class="font-bold text-xs md:text-sm uppercase tracking-tight">UICT Library Virtual Assistant</h2>
+                        <p class="text-[9px] md:text-[10px] text-slate-300">Ask questions about book limits, digital log-ins, and late fines</p>
+                    </div>
+                </div>
+                <button onclick="resetChat()" title="Reset Conversation" class="p-2 rounded-lg hover:bg-[#0a3285] text-slate-200 hover:text-white transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17" /></svg>
+                </button>
+            </div>
+
+            <!-- Chat Message History -->
+            <div class="flex-1 p-5 overflow-y-auto space-y-4 bg-slate-50/50 chat-scroll" id="chatHistory">
+                
+                <!-- System Greeting -->
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-[#002366] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-sm italic">
+                        AI
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200/40 max-w-[85%] text-xs leading-relaxed">
+                        <p class="font-medium text-slate-800">Welcome to the <b>UICT Library Virtual Assistant</b>! 👋</p>
+                        <p class="text-slate-600 mt-1">I can immediately answer questions about library hours, fines, book checkouts, and e-resource remote access pins.</p>
+                        <p class="text-slate-500 mt-1.5 italic text-[10px]">How can I assist you today?</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input Form -->
+            <form onsubmit="submitQuestion(event)" class="p-4 border-t border-slate-200/80 bg-white flex gap-2 shrink-0">
+                <input type="text" id="userInput" required placeholder="Ask a question (e.g. How many books can undergraduates borrow?)..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-[#002366] placeholder-slate-400">
+                <button type="submit" id="submitBtn" class="px-5 bg-[#002366] hover:bg-[#0a3285] text-white rounded-xl font-bold uppercase text-[11px] tracking-wider transition-all flex items-center gap-1.5 cursor-pointer disabled:bg-slate-200 disabled:text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                    <span>Send</span>
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="h-8 bg-slate-100 border-t border-slate-200/80 flex items-center justify-between px-6 md:px-8 text-[9px] md:text-[10px] text-slate-400 shrink-0">
+        <div>&copy; 2026 Uganda Institute of Information and Communications Technology. All rights reserved.</div>
+        <div class="flex gap-4">
+            <span class="font-semibold text-[#002366]">Reference Desk: +256-414-220499</span>
+        </div>
+    </footer>
+
+    <!-- Frontend logic coordinating api requests -->
+    <script>
+        const sessionId = 'session_' + Math.random().toString(36).substring(7);
+        let allFaqs = [];
+        let currentFilter = 'All';
+
+        // Initialize and load default questions on load
+        window.onload = async () => {
+            try {
+                const response = await fetch('api/search.php?q=');
+                if (response.ok) {
+                    allFaqs = await response.json();
+                    renderSuggestedQuestions();
+                } else {
+                    document.getElementById('suggestedQuestions').innerHTML = '<p class="text-xs text-rose-500 italic">Could not fetch FAQs from database.</p>';
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('suggestedQuestions').innerHTML = '<p class="text-xs text-rose-500 italic">Database connection failed. Check .env configuration.</p>';
+            }
+        };
+
+        // Render filtered lists based on active pills
+        function renderSuggestedQuestions() {
+            const container = document.getElementById('suggestedQuestions');
+            let filtered = [];
+
+            if (currentFilter === 'All') {
+                // Return top asked active FAQs
+                filtered = allFaqs.filter(f => f.is_active === 1 || f.is_active === "1").slice(0, 5);
+            } else {
+                // Filter specifically
+                filtered = allFaqs.filter(f => {
+                    const active = f.is_active == 1;
+                    const cat = (f.category || '').toLowerCase();
+                    if (currentFilter === 'Borrowing') {
+                        return active && cat.includes('borrowing');
+                    } else if (currentFilter === 'Digital') {
+                        return active && cat.includes('digital');
+                    } else if (currentFilter === 'Opening Hours') {
+                        return active && cat.includes('general');
+                    } else if (currentFilter === 'Facilities') {
+                        return active && cat.includes('facilities');
+                    }
+                    return false;
+                });
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-[11px] text-slate-400 italic">No questions found in this category.</p>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(faq => `
+                <button onclick="askPreset('${faq.question.replace(/'/g, "\\'")}')" class="w-full text-left p-2.5 rounded-xl text-[11px] bg-slate-50 hover:bg-slate-100/60 border border-slate-100 hover:border-[#D4AF37] text-slate-700 hover:text-[#002366] transition-all font-semibold block cursor-pointer">
+                    ${faq.question}
+                </button>
+            `).join('');
+        }
+
+        // Handle clicking a topic filter pill
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            // Toggle active visual states on pills
+            const pills = ['All', 'Borrowing', 'Digital', 'Opening Hours', 'Facilities'];
+            pills.forEach(p => {
+                const idMap = {
+                    'All': 'pill-All',
+                    'Borrowing': 'pill-Borrowing',
+                    'Digital': 'pill-Digital',
+                    'Opening Hours': 'pill-Opening',
+                    'Facilities': 'pill-Facilities'
+                };
+                const el = document.getElementById(idMap[p]);
+                if (el) {
+                    if (p === category) {
+                        el.className = "px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-[#002366] text-white border-[#002366]";
+                    } else {
+                        el.className = "px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all border bg-slate-50 text-slate-600 border-slate-200/50 hover:bg-slate-100";
+                    }
+                }
+            });
+
+            renderSuggestedQuestions();
+        }
+
+        function askPreset(question) {
+            document.getElementById('userInput').value = question;
+            submitQuestion(null);
+        }
+
+        // Send query to ask.php
+        async function submitQuestion(event) {
+            if (event) event.preventDefault();
+            
+            const inputEl = document.getElementById('userInput');
+            const question = inputEl.value.trim();
+            if (!question) return;
+
+            inputEl.value = '';
+            appendMessage('user', question);
+
+            // Append typing indicator
+            const history = document.getElementById('chatHistory');
+            const typingId = 'typing_' + Date.now();
+            const typingDiv = document.createElement('div');
+            typingDiv.id = typingId;
+            typingDiv.className = 'flex gap-3';
+            typingDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-xl bg-[#002366] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-sm italic">AI</div>
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-xs border border-slate-200/40 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#002366] animate-bounce" style="animation-delay: 0ms"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#002366] animate-bounce" style="animation-delay: 150ms"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#002366] animate-bounce" style="animation-delay: 300ms"></span>
+                </div>
+            `;
+            history.appendChild(typingDiv);
+            history.scrollTop = history.scrollHeight;
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('api/ask.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question, session_id: sessionId })
+                });
+
+                // Remove typing indicator
+                const typingEl = document.getElementById(typingId);
+                if (typingEl) typingEl.remove();
+
+                if (response.ok) {
+                    const result = await response.json();
+                    appendMessage('bot', result.answer, result.source, result.logId);
+                } else {
+                    const err = await response.json();
+                    appendMessage('bot', "Error: " + (err.error || "Failed to retrieve response from server."));
+                }
+            } catch (err) {
+                console.error(err);
+                const typingEl = document.getElementById(typingId);
+                if (typingEl) typingEl.remove();
+                appendMessage('bot', "The AI reference desk couldn't be reached. Ensure your local PHP server (Apache/MySQL) is started and database config parameters inside your .env matches correctly.");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Append balloon layout to box
+        function appendMessage(sender, text, source = null, logId = null) {
+            const history = document.getElementById('chatHistory');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex gap-3 ' + (sender === 'user' ? 'flex-row-reverse' : '');
+
+            const avatar = sender === 'user' 
+                ? `<div class="w-8 h-8 rounded-xl bg-slate-300 flex items-center justify-center shrink-0 font-bold text-xs text-slate-600">ST</div>`
+                : `<div class="w-8 h-8 rounded-xl bg-[#002366] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-sm italic">AI</div>`;
+
+            const balloonStyle = sender === 'user'
+                ? `bg-[#002366] text-white rounded-tr-none`
+                : `bg-white text-slate-800 shadow-xs border border-slate-200/40 rounded-tl-none`;
+
+            let metaHtml = '';
+            if (sender === 'bot' && source) {
+                const sourceLabel = source === 'faq_database' ? '✓ Verified FAQ' : '✦ AI Assistant';
+                const feedbackButtons = logId ? `
+                    <div class="flex items-center gap-2 border-l border-slate-200/60 pl-3">
+                        <button onclick="submitFeedback(${logId}, 1, this)" class="p-1 hover:text-green-600 text-slate-400 transition cursor-pointer" title="Helpful">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163-.024-.298-.102-.397-.218L7 16H4V8h3l3.88-3.88a1 1 0 011.41 0l.41.41a1 1 0 010 1.41L11.59 8H14v2z" /></svg>
+                        </button>
+                        <button onclick="submitFeedback(${logId}, -1, this)" class="p-1 hover:text-red-500 text-slate-400 transition cursor-pointer" title="Not Helpful">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018c.163.024.298.102.397.218L17 8h3v8h-3l-3.88 3.88a1 1 0 01-1.41 0l-.41-.41a1 1 0 010-1.41L12.41 16H10v-2z" /></svg>
+                        </button>
+                    </div>
+                ` : '';
+
+                metaHtml = `
+                    <div class="mt-2.5 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-400">
+                        <span class="font-bold bg-slate-100 px-1.5 py-0.5 rounded uppercase tracking-wider text-[#002366]">
+                            ${sourceLabel}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyToClipboard(this)" class="hover:text-slate-600 transition flex items-center gap-0.5 cursor-pointer" data-text="${text.replace(/"/g, '&quot;')}">
+                                Copy
+                            </button>
+                            ${feedbackButtons}
+                        </div>
+                    </div>
+                `;
+            }
+
+            messageDiv.innerHTML = `
+                ${avatar}
+                <div class="${balloonStyle} p-3 rounded-2xl max-w-[85%] text-xs leading-relaxed">
+                    <div class="whitespace-pre-wrap">${text}</div>
+                    ${metaHtml}
+                </div>
+            `;
+
+            history.appendChild(messageDiv);
+            history.scrollTop = history.scrollHeight;
+        }
+
+        // Copy plain text answers
+        function copyToClipboard(button) {
+            const text = button.getAttribute('data-text');
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<span class="text-green-600 font-bold">Copied!</span>';
+                setTimeout(() => { button.innerHTML = originalText; }, 1500);
+            });
+        }
+
+        // Feedbacks thumbs api
+        async function submitFeedback(logId, vote, button) {
+            try {
+                const response = await fetch('api/feedback.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ logId: logId, feedback: vote })
+                });
+                if (response.ok) {
+                    button.parentElement.innerHTML = '<span class="text-green-600 font-bold text-[9px] uppercase tracking-wider pr-1">✓ Voted</span>';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Reset conversation
+        function resetChat() {
+            const history = document.getElementById('chatHistory');
+            history.innerHTML = `
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-[#002366] flex items-center justify-center shrink-0 font-bold text-xs text-white shadow-sm italic">
+                        AI
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200/40 max-w-[85%] text-xs leading-relaxed">
+                        <p class="font-medium text-slate-800">Conversation reset successfully. How can I assist you now?</p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
